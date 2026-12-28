@@ -1,6 +1,7 @@
 console.log("===== MARHBA BIK =====");
 
 let users = [];
+let currentUser = null;
 
 class BankAccount {
     constructor(name, email, age, password) {
@@ -28,7 +29,6 @@ while (true) {
 
         console.log("===== INSCRIPTION =====");
 
-
         let name;
 
         while (true) {
@@ -48,7 +48,6 @@ while (true) {
         }
 
         console.log("Name:", name);
-
 
         let email;
 
@@ -73,7 +72,6 @@ while (true) {
 
         console.log("Email:", email);
 
-        // Stage 6: Age Validation
         let age;
 
         while (true) {
@@ -93,7 +91,6 @@ while (true) {
 
         console.log("Age:", age);
 
-        // Stage 7: Password Validation
         let password;
 
         while (true) {
@@ -118,7 +115,6 @@ while (true) {
 
         console.log("Password:", password);
 
-        // Stage 8: Confirm Password
         let confirmPassword;
 
         while (true) {
@@ -133,7 +129,7 @@ while (true) {
             }
         }
 
-        // Stage 9: Create Bank Account
+
         let newAccount = new BankAccount(name, email, age, password);
 
         users.push(newAccount);
@@ -147,9 +143,79 @@ while (true) {
         console.log("==============================");
 
     } else if (option === "2") {
-        console.log("Khtariti login");
+
+        console.log("===== LOGIN =====");
+
+        let loginEmail = prompt("Dakhel email dyalek:");
+        loginEmail = loginEmail.trim().toLowerCase();
+
+        let loginPassword = prompt("Dakhel password dyalek:");
+
+        let foundUser = users.find(user => user.email === loginEmail);
+
+        if (foundUser === undefined) {
+            alert(" Ma kayn 7ta compte b had email.");
+        } else if (foundUser.password !== loginPassword) {
+            alert(" Password ghalta.");
+        } else {
+            currentUser = foundUser;
+            console.log("==============================");
+            console.log(" Mar7ba bik, " + currentUser.name + "!");
+            console.log("Balance:", currentUser.balance);
+            console.log("==============================");
+        }
+
+
     } else if (option === "3") {
-        console.log("Khtariti tbdel mot de passe");
+       
+         if (currentUser === null) {
+        alert(" Khassk tkoun connecté 3la 9bel! Dir Login (option 2).");
+    } else {
+
+        let oldPassword = prompt("Dakhel password l9dima dyalek:");
+        if (oldPassword !== currentUser.password) {
+            alert(" Password l9dima ghalta!");
+        } else {
+            let newPassword;
+            while (true) {
+
+                newPassword = prompt("Dakhel password jdida:");
+
+                let specialCharacters = ["@", "#", "-", "+", "*", "/"];
+
+                let hasSpecialCharacter = specialCharacters.some(char =>
+                    newPassword.includes(char)
+                );
+
+                if (
+                    newPassword === newPassword.trim() && !newPassword.includes(" ") && newPassword.length >= 7 && hasSpecialCharacter
+                ) {
+                    console.log("Password jdida s7i7a!");
+                    break;
+                } else {
+                    alert("Password machi s7i7a, 3awed dkhel!");
+                }
+            }
+            let confirmNewPassword;
+            while (true) {
+                confirmNewPassword = prompt("3awed dkhel password jdida:");
+
+                if (confirmNewPassword === newPassword) {
+                    console.log("Password confirmée!");
+                    break;
+                } else {
+                    alert("Password machi s7i7a, 3awed!");
+                }
+            }
+
+        
+            currentUser.password = newPassword;
+
+            console.log("==============================");
+            console.log(" Password tbeddel b naja7!");
+            console.log("==============================");
+        }
+    }
     } else if (option === "4") {
         console.log("Khrjti mn programme");
         break;
