@@ -167,55 +167,55 @@ while (true) {
 
 
     } else if (option === "3") {
-       
-         if (currentUser === null) {
-        alert(" Khassk tkoun connecté 3la 9bel! Dir Login (option 2).");
-    } else {
 
-        let oldPassword = prompt("Dakhel password l9dima dyalek:");
-        if (oldPassword !== currentUser.password) {
-            alert(" Password l9dima ghalta!");
+        if (currentUser === null) {
+            alert(" Khassk tkoun connecté 3la 9bel! Dir Login (option 2).");
         } else {
-            let newPassword;
-            while (true) {
 
-                newPassword = prompt("Dakhel password jdida:");
+            let oldPassword = prompt("Dakhel password l9dima dyalek:");
+            if (oldPassword !== currentUser.password) {
+                alert(" Password l9dima ghalta!");
+            } else {
+                let newPassword;
+                while (true) {
 
-                let specialCharacters = ["@", "#", "-", "+", "*", "/"];
+                    newPassword = prompt("Dakhel password jdida:");
 
-                let hasSpecialCharacter = specialCharacters.some(char =>
-                    newPassword.includes(char)
-                );
+                    let specialCharacters = ["@", "#", "-", "+", "*", "/"];
 
-                if (
-                    newPassword === newPassword.trim() && !newPassword.includes(" ") && newPassword.length >= 7 && hasSpecialCharacter
-                ) {
-                    console.log("Password jdida s7i7a!");
-                    break;
-                } else {
-                    alert("Password machi s7i7a, 3awed dkhel!");
+                    let hasSpecialCharacter = specialCharacters.some(char =>
+                        newPassword.includes(char)
+                    );
+
+                    if (
+                        newPassword === newPassword.trim() && !newPassword.includes(" ") && newPassword.length >= 7 && hasSpecialCharacter
+                    ) {
+                        console.log("Password jdida s7i7a!");
+                        break;
+                    } else {
+                        alert("Password machi s7i7a, 3awed dkhel!");
+                    }
                 }
-            }
-            let confirmNewPassword;
-            while (true) {
-                confirmNewPassword = prompt("3awed dkhel password jdida:");
+                let confirmNewPassword;
+                while (true) {
+                    confirmNewPassword = prompt("3awed dkhel password jdida:");
 
-                if (confirmNewPassword === newPassword) {
-                    console.log("Password confirmée!");
-                    break;
-                } else {
-                    alert("Password machi s7i7a, 3awed!");
+                    if (confirmNewPassword === newPassword) {
+                        console.log("Password confirmée!");
+                        break;
+                    } else {
+                        alert("Password machi s7i7a, 3awed!");
+                    }
                 }
+
+
+                currentUser.password = newPassword;
+
+                console.log("==============================");
+                console.log(" Password tbeddel b naja7!");
+                console.log("==============================");
             }
-
-        
-            currentUser.password = newPassword;
-
-            console.log("==============================");
-            console.log(" Password tbeddel b naja7!");
-            console.log("==============================");
         }
-    }
     } else if (option === "4") {
         console.log("Khrjti mn programme");
         break;
