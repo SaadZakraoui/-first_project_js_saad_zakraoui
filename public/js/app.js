@@ -39,10 +39,7 @@ while (true) {
             let words = name.split(" ");
 
             if (
-                name === name.trim() &&
-                name.replaceAll(" ", "").length >= 5 &&
-                words.length >= 2 &&
-                words.every(word => /^[A-Z][a-z]*$/.test(word))
+                name === name.trim() && name.replaceAll(" ", "").length >= 5 && words.length >= 2 && words.every(word => /^[A-Z][a-z]*$/.test(word))
             ) {
                 console.log("Smitek s7i7a!");
                 break;
@@ -68,12 +65,7 @@ while (true) {
             );
 
             if (
-                email.length >= 10 &&
-                !email.includes(" ") &&
-                atPosition > 0 &&
-                atPosition === lastAtPosition &&
-                atPosition < email.length - 1 &&
-                !emailExists
+                email.length >= 10 && !email.includes(" ") && atPosition > 0 && atPosition === lastAtPosition && atPosition < email.length - 1 && !emailExists
             ) {
                 console.log("Email s7i7!");
                 break;
@@ -91,7 +83,7 @@ while (true) {
             age = prompt("Dakhel 3omrek:");
 
             if (
-                age !== "" &&!age.includes(" ") && /^[0-9]+$/.test(age) &&age.length < 3
+                age !== "" && !age.includes(" ") && /^[0-9]+$/.test(age) && age.length < 3
             ) {
                 age = Number(age);
                 console.log("Age s7i7!");
@@ -182,13 +174,14 @@ while (true) {
             console.log("Mar7ba bik, " + currentUser.name + "!");
             console.log("==============================");
 
-            // ACCOUNT MENU
 
             while (true) {
 
                 console.log("===== ACCOUNT MENU =====");
                 console.log("1 - Check Balance");
-                console.log("2 - Logout");
+                console.log("2 - Deposit");
+                console.log("3 - Withdraw");
+                console.log("4 - Logout");
 
                 let accountOption = prompt("Chno bghiti tdir?");
 
@@ -200,15 +193,59 @@ while (true) {
 
                 } else if (accountOption === "2") {
 
+                    console.log("===== DEPOSIT =====");
+
+                    let amount = prompt("Ch7al bghiti tzid l compte?");
+
+                    if (
+                        amount !== "" && amount.trim() !== "" && !isNaN(amount) && Number(amount) > 0 && Number(amount) <= 1000
+                    ) {
+                        amount = Number(amount);
+                        currentUser.balance += amount;
+                        console.log("==============================");
+                        console.log("Deposit successful!");
+                        console.log("Amount:", amount, "DH");
+                        console.log("New Balance:", currentUser.balance, "DH");
+                        console.log("==============================");
+
+                    } else {
+                        alert("Amount machi s7i7! Khass montant ykoun bin 1 w 1000 DH.");
+                    }
+
+                } else if (accountOption === "3") {
+                    console.log("===== WITHDRAW =====");
+                    let amount = prompt("Ch7al bghiti ts7eb men compte?");
+                    if (
+                        amount !== "" && amount.trim() !== "" && !isNaN(amount) && Number(amount) > 0
+                    ) {
+                        amount = Number(amount);
+                        if (amount <= currentUser.balance) {
+                            currentUser.balance -= amount;
+                            console.log("==============================");
+                            console.log("Withdraw successful!");
+                            console.log("Amount:", amount, "DH");
+                            console.log("New Balance:", currentUser.balance, "DH");
+                            console.log("==============================");
+
+                        } else {
+
+                            alert("Solde insuffisant!");
+
+                        }
+
+                    } else {
+
+                        alert("Amount machi s7i7! Dakhel montant positif.");
+
+                    }
+
+                } else if (accountOption === "4") {
+
                     console.log("Logout successful!");
 
                     currentUser = null;
 
                     break;
-
-                } else {
-
-                    alert("Dakhel option s7i7!");
 
                 }
             }
