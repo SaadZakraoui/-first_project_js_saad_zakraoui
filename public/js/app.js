@@ -1,7 +1,5 @@
 console.log("===== MARHBA BIK =====");
-
 let users = [];
-
 class BankAccount {
     constructor(name, email, age, password) {
         this.name = name;
@@ -12,9 +10,7 @@ class BankAccount {
         this.history = [];
     }
 }
-
 while (true) {
-
     console.log("==============================");
     console.log("===== MENU PRINCIPAL =====");
     console.log("1 - S'inscrire");
@@ -49,12 +45,16 @@ while (true) {
         console.log("Name:", name);
 
         let email;
+
         while (true) {
+
             email = prompt("Dakhel email dyalek:");
             email = email.trim().toLowerCase();
+
             let atPosition = email.indexOf("@");
             let lastAtPosition = email.lastIndexOf("@");
             let emailExists = users.some(user => user.email === email);
+
             if (
                 email.length >= 10 && !email.includes(" ") && atPosition > 0 && atPosition === lastAtPosition && atPosition < email.length - 1 && !emailExists
             ) {
@@ -66,9 +66,13 @@ while (true) {
         }
 
         console.log("Email:", email);
+
         let age;
+
         while (true) {
+
             age = prompt("Dakhel 3omrek:");
+
             if (
                 age !== "" && !age.includes(" ") && /^[0-9]+$/.test(age) && age.length < 3
             ) {
@@ -79,11 +83,17 @@ while (true) {
                 alert("Age machi s7i7, 3awed dkhel!");
             }
         }
+
         console.log("Age:", age);
+
         let password;
+
         while (true) {
+
             password = prompt("Dakhel password dyalek:");
+
             let specialCharacters = ["@", "#", "-", "+", "*", "/"];
+
             let hasSpecialCharacter = specialCharacters.some(char =>
                 password.includes(char)
             );
@@ -97,7 +107,21 @@ while (true) {
                 alert("Password machi s7i7, 3awed dkhel!");
             }
         }
+
         console.log("Password:", password);
+
+
+        let confirmPassword;
+
+        while (true) {
+            confirmPassword = prompt("3awed dkhel password dyalek:");
+            if (confirmPassword === password) {
+                console.log("Password confirmé!");
+                break;
+            } else {
+                alert("Password machi s7i7, 3awed!");
+            }
+        }
     } else if (option === "2") {
         console.log("Khtariti login");
     } else if (option === "3") {
@@ -105,9 +129,7 @@ while (true) {
     } else if (option === "4") {
         console.log("Khrjti mn programme");
         break;
-
     } else {
-
         alert("Dakhel option s7i7!");
     }
 }
