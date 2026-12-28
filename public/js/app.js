@@ -374,13 +374,13 @@ while (true) {
                     }
                 }
 
-                let confirmNewPassword;
+                let confirm;
 
                 while (true) {
 
-                    confirmNewPassword = prompt("3awed dkhel password jdida:");
+                    confirm = prompt("3awed dkhel password jdida:");
 
-                    if (confirmNewPassword === newPassword) {
+                    if (confirm === newPassword) {
                         console.log("Password confirmée!");
                         break;
                     } else {
