@@ -1,3 +1,4 @@
+
 console.log("===== MARHBA BIK =====");
 
 let users = [];
@@ -38,7 +39,10 @@ while (true) {
             let words = name.split(" ");
 
             if (
-                name === name.trim() && name.replaceAll(" ", "").length >= 5 && words.length >= 2 && words.every(word => /^[A-Z][a-z]*$/.test(word))
+                name === name.trim() &&
+                name.replaceAll(" ", "").length >= 5 &&
+                words.length >= 2 &&
+                words.every(word => /^[A-Z][a-z]*$/.test(word))
             ) {
                 console.log("Smitek s7i7a!");
                 break;
@@ -58,10 +62,18 @@ while (true) {
 
             let atPosition = email.indexOf("@");
             let lastAtPosition = email.lastIndexOf("@");
-            let emailExists = users.some(user => user.email === email);
+
+            let emailExists = users.some(user =>
+                user.email === email
+            );
 
             if (
-                email.length >= 10 && !email.includes(" ") && atPosition > 0 && atPosition === lastAtPosition && atPosition < email.length - 1 && !emailExists
+                email.length >= 10 &&
+                !email.includes(" ") &&
+                atPosition > 0 &&
+                atPosition === lastAtPosition &&
+                atPosition < email.length - 1 &&
+                !emailExists
             ) {
                 console.log("Email s7i7!");
                 break;
@@ -79,7 +91,7 @@ while (true) {
             age = prompt("Dakhel 3omrek:");
 
             if (
-                age !== "" && !age.includes(" ") && /^[0-9]+$/.test(age) && age.length < 3
+                age !== "" &&!age.includes(" ") && /^[0-9]+$/.test(age) &&age.length < 3
             ) {
                 age = Number(age);
                 console.log("Age s7i7!");
@@ -129,7 +141,6 @@ while (true) {
             }
         }
 
-
         let newAccount = new BankAccount(name, email, age, password);
 
         users.push(newAccount);
@@ -151,32 +162,76 @@ while (true) {
 
         let loginPassword = prompt("Dakhel password dyalek:");
 
-        let foundUser = users.find(user => user.email === loginEmail);
+        let foundUser = users.find(user =>
+            user.email === loginEmail
+        );
 
         if (foundUser === undefined) {
-            alert(" Ma kayn 7ta compte b had email.");
-        } else if (foundUser.password !== loginPassword) {
-            alert(" Password ghalta.");
-        } else {
-            currentUser = foundUser;
-            console.log("==============================");
-            console.log(" Mar7ba bik, " + currentUser.name + "!");
-            console.log("Balance:", currentUser.balance);
-            console.log("==============================");
-        }
 
+            alert("Ma kayn 7ta compte b had email.");
+
+        } else if (foundUser.password !== loginPassword) {
+
+            alert("Password ghalta.");
+
+        } else {
+
+            currentUser = foundUser;
+
+            console.log("==============================");
+            console.log("Mar7ba bik, " + currentUser.name + "!");
+            console.log("==============================");
+
+            // ACCOUNT MENU
+
+            while (true) {
+
+                console.log("===== ACCOUNT MENU =====");
+                console.log("1 - Check Balance");
+                console.log("2 - Logout");
+
+                let accountOption = prompt("Chno bghiti tdir?");
+
+                if (accountOption === "1") {
+
+                    console.log("==============================");
+                    console.log("Your Balance:", currentUser.balance, "DH");
+                    console.log("==============================");
+
+                } else if (accountOption === "2") {
+
+                    console.log("Logout successful!");
+
+                    currentUser = null;
+
+                    break;
+
+                } else {
+
+                    alert("Dakhel option s7i7!");
+
+                }
+            }
+        }
 
     } else if (option === "3") {
 
         if (currentUser === null) {
-            alert(" Khassk tkoun connecté 3la 9bel! Dir Login (option 2).");
+
+            alert("Khassk tkoun connecté 3la 9bel! Dir Login (option 2).");
+
         } else {
 
             let oldPassword = prompt("Dakhel password l9dima dyalek:");
+
             if (oldPassword !== currentUser.password) {
-                alert(" Password l9dima ghalta!");
+
+                alert("Password l9dima ghalta!");
+
             } else {
+
                 let newPassword;
+
                 while (true) {
 
                     newPassword = prompt("Dakhel password jdida:");
@@ -196,8 +251,11 @@ while (true) {
                         alert("Password machi s7i7a, 3awed dkhel!");
                     }
                 }
+
                 let confirmNewPassword;
+
                 while (true) {
+
                     confirmNewPassword = prompt("3awed dkhel password jdida:");
 
                     if (confirmNewPassword === newPassword) {
@@ -208,18 +266,22 @@ while (true) {
                     }
                 }
 
-
                 currentUser.password = newPassword;
 
                 console.log("==============================");
-                console.log(" Password tbeddel b naja7!");
+                console.log("Password tbeddel b naja7!");
                 console.log("==============================");
             }
         }
+
     } else if (option === "4") {
+
         console.log("Khrjti mn programme");
         break;
+
     } else {
+
         alert("Dakhel option s7i7!");
+
     }
 }
