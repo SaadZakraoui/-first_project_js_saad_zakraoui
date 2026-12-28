@@ -11,6 +11,7 @@ class BankAccount {
         this.age = age;
         this.password = password;
         this.balance = 0;
+        this.loan = 0;
         this.history = [];
     }
 }
@@ -39,7 +40,10 @@ while (true) {
             let words = name.split(" ");
 
             if (
-                name === name.trim() && name.replaceAll(" ", "").length >= 5 && words.length >= 2 && words.every(word => /^[A-Z][a-z]*$/.test(word))
+                name === name.trim() &&
+                name.replaceAll(" ", "").length >= 5 &&
+                words.length >= 2 &&
+                words.every(word => /^[A-Z][a-z]*$/.test(word))
             ) {
                 console.log("Smitek s7i7a!");
                 break;
@@ -65,7 +69,8 @@ while (true) {
             );
 
             if (
-                email.length >= 10 && !email.includes(" ") && atPosition > 0 && atPosition === lastAtPosition && atPosition < email.length - 1 && !emailExists
+                email.length >= 10 &&
+                !email.includes(" ") && atPosition > 0 && atPosition === lastAtPosition && atPosition < email.length - 1 & !emailExists
             ) {
                 console.log("Email s7i7!");
                 break;
@@ -174,14 +179,14 @@ while (true) {
             console.log("Mar7ba bik, " + currentUser.name + "!");
             console.log("==============================");
 
-
             while (true) {
 
                 console.log("===== ACCOUNT MENU =====");
                 console.log("1 - Check Balance");
                 console.log("2 - Deposit");
                 console.log("3 - Withdraw");
-                console.log("4 - Logout");
+                console.log("4 - Take a Loan");
+                console.log("5 - Logout");
 
                 let accountOption = prompt("Chno bghiti tdir?");
 
@@ -202,6 +207,7 @@ while (true) {
                     ) {
                         amount = Number(amount);
                         currentUser.balance += amount;
+
                         console.log("==============================");
                         console.log("Deposit successful!");
                         console.log("Amount:", amount, "DH");
@@ -213,14 +219,20 @@ while (true) {
                     }
 
                 } else if (accountOption === "3") {
+
                     console.log("===== WITHDRAW =====");
+
                     let amount = prompt("Ch7al bghiti ts7eb men compte?");
+
                     if (
                         amount !== "" && amount.trim() !== "" && !isNaN(amount) && Number(amount) > 0
                     ) {
                         amount = Number(amount);
+
                         if (amount <= currentUser.balance) {
+
                             currentUser.balance -= amount;
+
                             console.log("==============================");
                             console.log("Withdraw successful!");
                             console.log("Amount:", amount, "DH");
@@ -230,16 +242,39 @@ while (true) {
                         } else {
 
                             alert("Solde insuffisant!");
-
                         }
 
                     } else {
 
                         alert("Amount machi s7i7! Dakhel montant positif.");
-
                     }
 
                 } else if (accountOption === "4") {
+
+                    console.log("===== TAKE A LOAN =====");
+
+                    let loanAmount = prompt("Ch7al bghiti t9terd?");
+
+                    if (
+                        loanAmount !== "" && loanAmount.trim() !== "" & !isNaN(loanAmount) && Number(loanAmount) > 0 && Number(loanAmount) <= 5000
+                    ) {
+
+                        loanAmount = Number(loanAmount);
+                        currentUser.loan += loanAmount;
+                        currentUser.balance += loanAmount;
+                        console.log("==============================");
+                        console.log("Loan approved successfully!");
+                        console.log("Loan Amount:", loanAmount, "DH");
+                        console.log("Total Loan:", currentUser.loan, "DH");
+                        console.log("New Balance:", currentUser.balance, "DH");
+                        console.log("==============================");
+
+                    } else {
+
+                        alert("Loan refused! Amount khasso ykoun bin 1 w 5000 DH.");
+                    }
+
+                } else if (accountOption === "5") {
 
                     console.log("Logout successful!");
 
@@ -247,21 +282,31 @@ while (true) {
 
                     break;
 
+                } else {
+
+                    alert("Dakhel option s7i7!");
                 }
             }
         }
 
     } else if (option === "3") {
 
-        if (currentUser === null) {
+        let changeEmail = prompt("Dakhel email dyalek:");
+        changeEmail = changeEmail.trim().toLowerCase();
 
-            alert("Khassk tkoun connecté 3la 9bel! Dir Login (option 2).");
+        let userToChange = users.find(user =>
+            user.email === changeEmail
+        );
+
+        if (userToChange === undefined) {
+
+            alert("Ma kayn 7ta compte b had email!");
 
         } else {
 
             let oldPassword = prompt("Dakhel password l9dima dyalek:");
 
-            if (oldPassword !== currentUser.password) {
+            if (oldPassword !== userToChange.password) {
 
                 alert("Password l9dima ghalta!");
 
@@ -280,7 +325,11 @@ while (true) {
                     );
 
                     if (
-                        newPassword === newPassword.trim() && !newPassword.includes(" ") && newPassword.length >= 7 && hasSpecialCharacter
+                        newPassword !== null &&
+                        newPassword === newPassword.trim() &&
+                        !newPassword.includes(" ") &&
+                        newPassword.length >= 7 &&
+                        hasSpecialCharacter
                     ) {
                         console.log("Password jdida s7i7a!");
                         break;
@@ -303,7 +352,7 @@ while (true) {
                     }
                 }
 
-                currentUser.password = newPassword;
+                userToChange.password = newPassword;
 
                 console.log("==============================");
                 console.log("Password tbeddel b naja7!");
@@ -319,6 +368,6 @@ while (true) {
     } else {
 
         alert("Dakhel option s7i7!");
-
     }
+
 }
