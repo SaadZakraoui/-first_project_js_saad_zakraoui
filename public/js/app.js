@@ -69,8 +69,7 @@ while (true) {
             );
 
             if (
-                email.length >= 10 &&
-                !email.includes(" ") && atPosition > 0 && atPosition === lastAtPosition && atPosition < email.length - 1 & !emailExists
+                email.length >= 10 && !email.includes(" ") && atPosition > 0 && atPosition === lastAtPosition && atPosition < email.length - 1 && !emailExists
             ) {
                 console.log("Email s7i7!");
                 break;
@@ -113,7 +112,10 @@ while (true) {
             );
 
             if (
-                password === password.trim() && !password.includes(" ") && password.length >= 7 && hasSpecialCharacter
+                password === password.trim() &&
+                !password.includes(" ") &&
+                password.length >= 7 &&
+                hasSpecialCharacter
             ) {
                 console.log("Password s7i7!");
                 break;
@@ -187,6 +189,7 @@ while (true) {
                 console.log("3 - Withdraw");
                 console.log("4 - Take a Loan");
                 console.log("5 - Logout");
+                console.log("6 - History");
 
                 let accountOption = prompt("Chno bghiti tdir?");
 
@@ -207,6 +210,11 @@ while (true) {
                     ) {
                         amount = Number(amount);
                         currentUser.balance += amount;
+
+                        currentUser.history.push({
+                            type: "Deposit",
+                            amount: amount
+                        });
 
                         console.log("==============================");
                         console.log("Deposit successful!");
@@ -233,6 +241,11 @@ while (true) {
 
                             currentUser.balance -= amount;
 
+                            currentUser.history.push({
+                                type: "Withdraw",
+                                amount: amount
+                            });
+
                             console.log("==============================");
                             console.log("Withdraw successful!");
                             console.log("Amount:", amount, "DH");
@@ -256,12 +269,18 @@ while (true) {
                     let loanAmount = prompt("Ch7al bghiti t9terd?");
 
                     if (
-                        loanAmount !== "" && loanAmount.trim() !== "" & !isNaN(loanAmount) && Number(loanAmount) > 0 && Number(loanAmount) <= 5000
+                        loanAmount !== "" && loanAmount.trim() !== "" && !isNaN(loanAmount) && Number(loanAmount) > 0 && Number(loanAmount) <= 5000
                     ) {
 
                         loanAmount = Number(loanAmount);
                         currentUser.loan += loanAmount;
                         currentUser.balance += loanAmount;
+
+                        currentUser.history.push({
+                            type: "Loan",
+                            amount: loanAmount
+                        });
+
                         console.log("==============================");
                         console.log("Loan approved successfully!");
                         console.log("Loan Amount:", loanAmount, "DH");
@@ -272,6 +291,27 @@ while (true) {
                     } else {
 
                         alert("Loan refused! Amount khasso ykoun bin 1 w 5000 DH.");
+                    }
+
+                } else if (accountOption === "6") {
+
+                    console.log("===== TRANSACTION HISTORY =====");
+
+                    if (currentUser.history.length === 0) {
+
+                        console.log("Ma kayn 7ta transaction!");
+
+                    } else {
+
+                        currentUser.history.forEach((transaction, index) => {
+
+                            console.log("==============================");
+                            console.log("Transaction:", index + 1);
+                            console.log("Type:", transaction.type);
+                            console.log("Amount:", transaction.amount, "DH");
+                            console.log("==============================");
+
+                        });
                     }
 
                 } else if (accountOption === "5") {
@@ -325,11 +365,7 @@ while (true) {
                     );
 
                     if (
-                        newPassword !== null &&
-                        newPassword === newPassword.trim() &&
-                        !newPassword.includes(" ") &&
-                        newPassword.length >= 7 &&
-                        hasSpecialCharacter
+                        newPassword !== null && newPassword === newPassword.trim() && !newPassword.includes(" ") && newPassword.length >= 7 && hasSpecialCharacter
                     ) {
                         console.log("Password jdida s7i7a!");
                         break;
