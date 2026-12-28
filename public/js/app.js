@@ -1,5 +1,7 @@
 console.log("===== MARHBA BIK =====");
+
 let users = [];
+
 class BankAccount {
     constructor(name, email, age, password) {
         this.name = name;
@@ -10,7 +12,9 @@ class BankAccount {
         this.history = [];
     }
 }
+
 while (true) {
+
     console.log("==============================");
     console.log("===== MENU PRINCIPAL =====");
     console.log("1 - S'inscrire");
@@ -23,6 +27,7 @@ while (true) {
     if (option === "1") {
 
         console.log("===== INSCRIPTION =====");
+
 
         let name;
 
@@ -43,6 +48,7 @@ while (true) {
         }
 
         console.log("Name:", name);
+
 
         let email;
 
@@ -67,6 +73,7 @@ while (true) {
 
         console.log("Email:", email);
 
+        // Stage 6: Age Validation
         let age;
 
         while (true) {
@@ -86,6 +93,7 @@ while (true) {
 
         console.log("Age:", age);
 
+        // Stage 7: Password Validation
         let password;
 
         while (true) {
@@ -110,11 +118,13 @@ while (true) {
 
         console.log("Password:", password);
 
-
+        // Stage 8: Confirm Password
         let confirmPassword;
 
         while (true) {
+
             confirmPassword = prompt("3awed dkhel password dyalek:");
+
             if (confirmPassword === password) {
                 console.log("Password confirmé!");
                 break;
@@ -122,6 +132,20 @@ while (true) {
                 alert("Password machi s7i7, 3awed!");
             }
         }
+
+        // Stage 9: Create Bank Account
+        let newAccount = new BankAccount(name, email, age, password);
+
+        users.push(newAccount);
+
+        console.log("==============================");
+        console.log("Compte créé avec succès!");
+        console.log("Name:", newAccount.name);
+        console.log("Email:", newAccount.email);
+        console.log("Age:", newAccount.age);
+        console.log("Balance:", newAccount.balance);
+        console.log("==============================");
+
     } else if (option === "2") {
         console.log("Khtariti login");
     } else if (option === "3") {
